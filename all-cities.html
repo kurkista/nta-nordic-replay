@@ -122,6 +122,9 @@
     .tool-btn:hover { background: #30363d; color: #e2e8f0; }
     .tool-btn.active { background: #14532d; border-color: #16a34a; color: #86efac; }
     .tool-btn.danger:hover { background: #7f1d1d; border-color: #dc2626; color: #fca5a5; }
+    .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.4); }
+    .osm-credit { position: fixed; right: 6px; bottom: 52px; z-index: 2000; font: 10px system-ui, sans-serif; color: #94a3b8; background: rgba(13,17,23,.8); padding: 1px 5px; }
+    .osm-credit a { color: inherit; }
   </style>
 </head>
 <body>
@@ -325,7 +328,7 @@ const cities = {};
 CITY_CFG.forEach(cfg => {
   const map = L.map(`map-${cfg.id}`, { zoomControl:false, attributionControl:false })
     .setView(cfg.center, cfg.zoom);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom:19, crossOrigin:true,
   }).addTo(map);
   setTimeout(() => map.invalidateSize(), 200);
@@ -551,5 +554,6 @@ document.getElementById('btn-clear').addEventListener('click', clearAllCanvases)
 // ── Boot ──────────────────────────────────────────────────────────────────────
 loadAll('20260414');
 </script>
+<div class="osm-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div>
 </body>
 </html>

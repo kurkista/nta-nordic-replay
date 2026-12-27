@@ -196,6 +196,7 @@
       display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: #8b949e;
     }
     .hs { display: inline-block; width: 14px; height: 14px; flex-shrink: 0; }
+    .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.4); }
   </style>
 </head>
 <body>
@@ -476,10 +477,10 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    // ── Map — CartoDB dark tiles (crossOrigin for PNG export) ────────────────
+    // ── Map — OSM tiles, darkened in CSS (crossOrigin for PNG export) ────────────────
     const map = L.map('map', { zoomControl: true }).setView([60.2055, 24.9554], 12);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '© OpenStreetMap contributors, © CARTO',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors',
       maxZoom: 19, crossOrigin: true,
     }).addTo(map);
     setTimeout(() => map.invalidateSize(), 100);
@@ -757,6 +758,7 @@
         ctx.fillRect(0, 0, w, h);
 
         // 2 — map tile images (crossOrigin was set on the tile layer)
+        ctx.filter = 'invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.4)';
         mapEl.querySelectorAll('.leaflet-tile-pane img').forEach(img => {
           try {
             const r = img.getBoundingClientRect();
@@ -766,6 +768,7 @@
 
         // 3 — corridor canvas (positioned by Leaflet's layer pane system)
         try {
+          ctx.filter = 'none';
           const cr = corridorCanvas.getBoundingClientRect();
           ctx.drawImage(corridorCanvas, cr.left - mapRect.left, cr.top - mapRect.top);
         } catch (_) {}
